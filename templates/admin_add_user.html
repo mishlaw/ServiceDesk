@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Добавить пользователя</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4" style="max-width: 600px;">
+        <h2>Добавить пользователя</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="full_name" class="form-label">ФИО</label>
+                <input type="text" class="form-control" id="full_name" name="full_name">
+            </div>
+            <div class="mb-3">
+                <label for="username" class="form-label">Логин *</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Пароль *</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email">
+            </div>
+            <div class="mb-3">
+                <label for="role" class="form-label">Роль *</label>
+                <select class="form-select" id="role" name="role" required>
+                    <option value="user">Пользователь</option>
+                    <option value="executor">Исполнитель</option>
+                </select>
+            </div>
+
+            <!-- Секция категорий -->
+            <div id="categories-section" class="mb-3" style="display: none;">
+                <label class="form-label">Категории услуг</label>
+                {% for cat in categories %}
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="categories" value="{{ cat.id }}" id="cat_{{ cat.id }}">
+                    <label class="form-check-label" for="cat_{{ cat.id }}">{{ cat.name }}</label>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Добавить пользователя</button>
+            <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('role').addEventListener('change', function () {
+            const section = document.getElementById('categories-section');
+            if (this.value === 'executor' || this.value === 'admin') {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

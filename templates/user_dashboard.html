@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мой кабинет</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Мои заявки</h2>
+
+        <a href="{{ url_for('create_ticket') }}" class="btn btn-primary mb-3">Создать новую заявку</a>
+
+        {% if my_tickets %}
+        <div class="row">
+            {% for ticket in my_tickets %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ ticket.title }}</h5>
+                        <p class="card-text">{{ ticket.description[:100] }}...</p>
+                        <small class="text-muted">
+                            Категория: {{ ticket.category.name if ticket.category else '—' }}<br>
+                            Статус:
+                            <span class="status-badge status-{{ ticket.status }}">{{
+                                'Новая' if ticket.status == 'new' else
+                                'В работе' if ticket.status == 'in_progress' else
+                                'Отложена' if ticket.status == 'on_hold' else
+                                'Завершена' if ticket.status == 'completed' else
+                                'Возобновлена' if ticket.status == 'reopened' else
+                                'Закрыта'
+                            }}</span>
+                            
+                            <br>
+                            Создана: {{ ticket.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        </small>
+                        <a href="{{ url_for('view_ticket', ticket_id=ticket.id) }}" class="btn btn-outline-primary btn-sm mt-2">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">Вы ещё не создали ни одной заявки.</p>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary mt-3">Выйти</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
